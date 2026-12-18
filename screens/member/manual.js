@@ -1,33 +1,44 @@
-// Phone captures from the customer manual, ordered by their position on each slide.
-const memberManualImages = <!-- member-manual-images -->;
 const memberManualChapters = [
-  ["로그인", [3]],
-  ["회원가입 및 기본 정보 입력", [3, 7, 8]],
-  ["나에게 맞는 상담 확인하기", [9]],
-  ["상담 찾기 및 신청하기", [12, 10, 11]],
-  ["친구에게 상담 추천 받기", [13, 10]],
-  ["전문가와 상담 일정 조율을 위한 채팅하기", [15, 14]],
-  ["상담 현황", [17, 18, 16, 19]],
-  ["전문가 및 상담 추천", [20, 21, 22]],
-  ["후기 작성", [20, 23]],
-  ["알림", [9, 24]],
-  ["MBTI 등록", [25, 26]],
-  ["추천인 코드 공유 및 등록", [25, 27]],
-  ["1:1 문의 등록", [30, 29, 28]],
-  ["1:1 문의 내역 확인", [33, 32, 31]],
+  ["login", "로그인"],
+  ["signup", "회원가입 및 기본 정보 입력"],
+  ["home", "나에게 맞는 상담 확인하기"],
+  ["search", "상담 찾기 및 신청하기"],
+  ["invitation", "친구에게 상담 추천 받기"],
+  ["chat", "전문가와 상담 일정 조율을 위한 채팅하기"],
+  ["activity", "상담 현황"],
+  ["recommendations", "전문가 및 상담 추천"],
+  ["review-list", "후기 작성"],
+  ["notifications", "알림"],
+  ["account", "MBTI 등록"],
+  ["account", "추천인 코드 공유 및 등록"],
+  ["account", "1:1 문의 등록"],
+  ["inquiries", "1:1 문의 내역 확인"],
 ];
 
-memberPages.manual = () => {
-  const [title, frames] = memberManualChapters[state.memberManualChapter];
-  const frame = state.memberManualFrame;
-  const image = memberManualImages[`image${frames[frame]}`];
-  return `<div class="member-manual">
-    <img class="member-manual-image" src="${image}" alt="${title} · 설명서 화면 ${frame + 1}">
-    ${frames.length > 1 ? `<nav class="member-manual-controls" aria-label="설명서 화면 넘기기">
-      ${button("member-manual-previous", "이전", "secondary", frame === 0)}
-      <span>${frame + 1} / ${frames.length}</span>
-      ${button("member-manual-next", "다음", "secondary", frame === frames.length - 1)}
-    </nav>` : ""}
-    ${frames[frame] === 3 ? button("member-login", "고객 홈으로", "member-manual-login") : ""}
-  </div>`;
-};
+function memberLink(page, label, style = "secondary") {
+  return `<button type="button" data-action="member-route" data-destination="${page}" class="${style}">${label}</button>`;
+}
+
+function memberHeader(title, backPage) {
+  return `<header class="app-header member-page-header">
+    ${backPage ? memberLink(backPage, '<span aria-hidden="true">‹</span><span class="sr-only">뒤로</span>') : ""}
+    <h3>${title}</h3>
+  </header>`;
+}
+
+function memberTop(title) {
+  return `<header class="app-header member-top">
+    <div><span class="wayo-mark" aria-hidden="true"></span> <strong>와요+</strong>
+      ${memberLink("notifications", '<span aria-hidden="true">♧</span><span class="sr-only">알림</span>')}
+      ${memberLink("account", '<span aria-hidden="true">⚙</span><span class="sr-only">내 계정</span>')}
+    </div>${title ? `<h3>${title}</h3>` : ""}
+  </header>`;
+}
+
+function memberForm(id, fields, label) {
+  return `<form class="member-form card" id="${id}">${fields}<button type="submit">${label}</button></form>`;
+}
+
+function memberText(value) {
+  return String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+}

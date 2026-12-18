@@ -30,7 +30,7 @@ expertPages.meetings = () => {
         ${label}<span class="badge">${1 + Number(statuses.includes(state.status))}</span>
       </button>`).join("")}</nav>
     <label class="sr-only" for="meeting-search">닉네임 검색</label><input id="meeting-search" type="search" placeholder="닉네임 검색" data-lead-search>
-    ${liveStatuses.includes(state.status) ? consultationCard(demo.member, controls[state.status]) : ""}
+    ${liveStatuses.includes(state.status) ? consultationCard(memberText(state.memberNickname), controls[state.status]) : ""}
     ${meetingExampleCard(active)}
   </div>${appTabs("expert", "meetings")}`;
 };

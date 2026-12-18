@@ -1,8 +1,9 @@
-memberPages.home = () => `<header class="app-header profile-header">
-  <h3>${demo.member} 님</h3>
-  <span class="avatar member-avatar" aria-hidden="true">${demo.member[0]}</span>
-</header>
-  <div class="app-body home-flow">
+memberPages.home = () => `${memberTop("")}<div class="app-body home-flow">
+  <div class="profile-header">
+  <h3>${memberText(state.memberNickname)} 님</h3>
+  <span class="avatar member-avatar" aria-hidden="true">${memberText(state.memberNickname[0])}</span>
+</div>
+    <article class="card member-home-banner"><strong>내일을 위한 자산관리, 지금 시작해요</strong><p>믿을 수 있는 전문가와 함께하는 상담</p></article>
     <article class="card points-card"><span>내 보유 와플 포인트</span><strong>0 P</strong></article>
     ${state.status === "requested" ? `<section><h4>상담 신청 현황</h4>${consultationPreview()}</section>` : ""}
     <section><h4>예정된 상담</h4>

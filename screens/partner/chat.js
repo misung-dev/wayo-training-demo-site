@@ -9,6 +9,11 @@ expertPages.chat = () => {
     return `${appHeader(room.name)}<div class="app-body home-flow">
       ${button("open-chat", "← 채팅 목록", "app-link")}
       <article class="card"><h4>${room.title}</h4><p>${room.message}</p><small>${room.time}</small></article>
+      ${(state.expertChatMessages[room.id] || []).map(message => `<p class="card">${memberText(message)}</p>`).join("")}
+      <form id="expert-chat-message">
+        <input name="message" aria-label="메시지" placeholder="메시지 보내기" required>
+        <button type="submit">보내기</button>
+      </form>
     </div>${appTabs("expert", "chat")}`;
   }
   const rooms = state.chatFilter === "unread" ? sampleChatRooms.filter(item => item.unread) : sampleChatRooms;

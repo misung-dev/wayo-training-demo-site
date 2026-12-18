@@ -29,7 +29,6 @@ def build():
     screen_js = "\n\n".join(screen.read_text(encoding="utf-8").rstrip() for screen in screens)
     app = inline(read("app.js"), "screen-js", screen_js)
     app = inline(app, "manual-images", capture_images("biz-manual"))
-    app = inline(app, "member-manual-images", capture_images("member-manual"))
     page = inline(read("shell.html"), "app-js", app)
     page = inline(page, "app-css", read("app.css"))
     for role in ("partner", "member"):
