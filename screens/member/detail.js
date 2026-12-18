@@ -1,0 +1,1 @@
+memberPages["detail"] = () => `${appHeader(demo.title)}<div class="app-body"><article class="card"><h4>상담 안내</h4><p>${demo.location} · 최소 ${demo.minimumMinutes}분</p></article><div class="app-actions">${button("open-application", "상담 신청하기")}${button("back", "돌아가기", "secondary")}</div></div>`;
